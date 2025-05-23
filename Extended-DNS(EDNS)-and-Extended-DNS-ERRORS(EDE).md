@@ -104,14 +104,13 @@ Certains équipements réseau peuvent mal gérer EDNS.
 EDNS et EDE sont essentiels pour faire évoluer le DNS en fonction des besoins actuels : sécurité, performance, dépannage.
 Ils sont indispensables pour tout administrateur réseau souhaitant déployer DNSSEC, DoH, DoT…, diagnostiquer précisément les problèmes de résolution, ou encore appliquer des politiques réseau transparentes.
 
-Références
+---
 
-RFC 6891 – Extension Mechanisms for DNS (EDNS)
+Sources
 
-RFC 8914 – Extended DNS Errors (EDE)
+* Damas, J., Graff, M., & Vixie, P. (2013). Extension Mechanisms for DNS (EDNS(0)). https://doi.org/10.17487/rfc6891 
+* Extended DNS Errors : Unlocking the Full Potential of DNS Troubleshooting. (2023, 28 septembre). RIPE Labs. https://labs.ripe.net/author/yevheniya-nosyk/extended-dns-errors-unlocking-the-full-potential-of-dns-troubleshooting/ 
+* Kumari, W., Hunt, E., Arends, R., Hardaker, W., & Lawrence, D. C. (2020, 1 octobre). RFC 8914 : Extended DNS errors. https://www.rfc-editor.org/rfc/rfc8914.html 
+* Wikipedia contributors. (2024, 29 novembre). Extension Mechanisms for DNS. Wikipedia. https://en.wikipedia.org/wiki/Extension_Mechanisms_for_DNS
 
-Wikipedia – Extension Mechanisms for DNS
-
-Myra Security – DNS: définition, fonction, risques
-
-RIPE Labs – Extended DNS Errors: Unlocking the Full Potential of DNS Troubleshooting
+* Myra Security – DNS: définition, fonction, risques
