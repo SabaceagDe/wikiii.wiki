@@ -94,5 +94,9 @@ Les emails rebondis font partie intégrante du fonctionnement des systèmes de m
 ---
 Sources
 
-Klensin, J. (2008). Simple mail transfer protocol. https://doi.org/10.17487/rfc5321 Lorraine. (2025, 14 mai). Soft Bounce : Comprendre, éviter et réduire ces rebonds en emailing. Mo&Jo. https://www.mo-jo.fr/blog/soft-bounce-comprendre-eviter-et-reduire-emailing#:~:text=Les%20soft%20bounces%20impactent%20directement,l'efficacit%C3%A9%20de%20vos%20envois. RFC 5321 : Simple Mail Transfer Protocol. (s. d.). IETF Datatracker. https://datatracker.ietf.org/doc/html/rfc5321 Soft bounce et hard bounce : qu’est-ce que c’est ? comment les réduire ?  (s. d.). https://net-helium.fr/blog/soft-bounce-et-hard-bounce-qu-est-ce-que-c-est-comment-les-reduire/90#:~:text=%E2%9C%93%20Je%20connais%20maintenant%20la,n'est%20pas%20valide). Stephane. (2008, 18 septembre). Configuration des serveurs de messagerie et filtrage des destinataires. Altospam. https://www.altospam.com/actualites/configuration-des-serveurs-de-messagerie-et-filtrage-des-destinataires/
+* Klensin, J. (2008). Simple mail transfer protocol. https://doi.org/10.17487/rfc5321 
+* Lorraine. (2025, 14 mai). Soft Bounce : Comprendre, éviter et réduire ces rebonds en emailing. Mo&Jo. https://www.mo-jo.fr/blog/soft-bounce-comprendre-eviter-et-reduire-emailing#:~:text=Les%20soft%20bounces%20impactent%20directement,l'efficacit%C3%A9%20de%20vos%20envois. 
+* RFC 5321 : Simple Mail Transfer Protocol. (s. d.). IETF Datatracker. https://datatracker.ietf.org/doc/html/rfc5321 
+* Soft bounce et hard bounce : qu’est-ce que c’est ? comment les réduire ?  (s. d.). https://net-helium.fr/blog/soft-bounce-et-hard-bounce-qu-est-ce-que-c-est-comment-les-reduire/90#:~:text=%E2%9C%93%20Je%20connais%20maintenant%20la,n'est%20pas%20valide). 
+* Stephane. (2008, 18 septembre). Configuration des serveurs de messagerie et filtrage des destinataires. Altospam. https://www.altospam.com/actualites/configuration-des-serveurs-de-messagerie-et-filtrage-des-destinataires/
 
