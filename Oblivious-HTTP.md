@@ -1,71 +1,62 @@
-Oblivious HTTP : Protéger la vie privée sur le web
-Introduction
-Avec l’évolution d’Internet, la question de la confidentialité des utilisateurs est devenue centrale. Les protocoles classiques comme HTTP ou même HTTPS protègent le contenu, mais laissent souvent apparaître des informations sur l’utilisateur, comme son adresse IP. Oblivious HTTP (OHTTP) est une nouvelle technologie qui vise à renforcer l’anonymat lors des échanges web. Voici comment elle fonctionne, ses avantages, ses limites et ses liens avec les notions de réseaux vues en cours.
+# Oblivious HTTP : Une solution pour mieux protéger la vie privée en ligne
 
-Qu’est-ce que l’Oblivious HTTP ?
-Oblivious HTTP (OHTTP) est un protocole standardisé par l’IETF (RFC 9458) qui permet d’envoyer des requêtes HTTP de façon anonyme, c’est-à-dire sans que le serveur cible puisse connaître l’adresse IP de l’utilisateur ou relier plusieurs requêtes entre elles. L’objectif est d’empêcher le pistage des utilisateurs et de limiter la collecte de données personnelles lors de la navigation.
+## Introduction
 
-Comment ça fonctionne ?
-Le principe d’OHTTP repose sur l’utilisation de deux intermédiaires distincts :
+Internet fait aujourd’hui partie intégrante de nos vies, mais notre activité en ligne reste souvent visible, même quand on utilise des protocoles sécurisés comme HTTPS. Ces derniers protègent le contenu échangé, mais pas forcément des informations comme l’adresse IP de l’utilisateur. C’est là qu’intervient Oblivious HTTP (OHTTP), un nouveau protocole pensé pour renforcer l’anonymat sur le web. Dans ce texte, on va voir en quoi il consiste, comment il fonctionne, ce qu’il permet, ses limites, et les liens qu’on peut faire avec les notions vues en cours de réseau.
 
-Le relais (Relay) : Il reçoit la requête chiffrée de l’utilisateur. Il voit l’adresse IP du client, mais ne peut pas lire le contenu de la requête.
+## OHTTP, c’est quoi ?
 
-La passerelle (Gateway) : Elle reçoit la requête déchiffrée du relais, l’envoie au serveur cible, puis retourne la réponse. Elle connaît le contenu de la requête, mais ne voit jamais l’adresse IP de l’utilisateur.
+Oblivious HTTP est un protocole proposé par l’IETF (documenté dans la RFC 9458) dont le but est d’envoyer des requêtes HTTP sans que le serveur puisse savoir qui les envoie. Concrètement, cela veut dire qu’il ne voit pas l’adresse IP de l’utilisateur et qu’il ne peut pas relier plusieurs requêtes entre elles. L’objectif est de limiter le suivi des internautes et la collecte de données personnelles.
 
-Voici les étapes simplifiées d’un échange OHTTP :
+## Comment ça marche ?
 
-Le client chiffre sa requête HTTP avec la clé publique de la passerelle.
+Le fonctionnement d’OHTTP repose sur deux entités distinctes : un relais et une passerelle.
 
-Il envoie la requête chiffrée au relais via HTTPS.
+Le relais reçoit la requête chiffrée. Il connaît l’adresse IP du client, mais il ne peut pas voir ce que contient la requête.
+La passerelle, elle, peut lire la requête, mais ne sait pas de qui elle vient.
+Les grandes étapes d’une requête OHTTP sont les suivantes :
 
+Le client chiffre sa requête avec la clé publique de la passerelle.
+Il envoie cette requête chiffrée au relais (via HTTPS).
 Le relais transmet la requête à la passerelle.
+La passerelle déchiffre la requête, la traite, chiffre la réponse.
+Le relais renvoie la réponse chiffrée au client, qui peut alors la déchiffrer.
+Comme les rôles sont séparés, personne ne peut associer l’identité de l’utilisateur au contenu de sa requête (sauf si relais et passerelle collaborent, ce qui est peu probable si ce sont des entités indépendantes).
 
-La passerelle déchiffre la requête, la traite, chiffre la réponse et la renvoie au relais.
+## Avantages et limites
 
-Le relais transmet la réponse chiffrée au client, qui la déchiffre.
+### Les points positifs
+* Confidentialité renforcée : 
+l’adresse IP reste invisible pour le serveur final.
+* Anti-pistage : 
+impossible de relier plusieurs requêtes à un même utilisateur.
+* Déjà utilisé dans la vraie vie : 
+Google, Apple ou Cloudflare ont commencé à l’intégrer dans certains services.
 
-Grâce à cette séparation, aucun des deux intermédiaires ne peut lier l’utilisateur à sa requête, sauf s’ils collaborent (ce qui est peu probable si les opérateurs sont indépendants).
+### Les inconvénients
+* Performances : 
+avoir deux intermédiaires augmente un peu la latence et la charge du réseau.
+* Pas idéal pour tout : 
+OHTTP ne gère pas bien les services qui nécessitent de rester connecté (sessions, cookies).
+* Infrastructure nécessaire : 
+il faut que relais et passerelles existent et soient fiables.
+ 
 
-Avantages et limites
-Avantages
-Anonymat renforcé : Le serveur ne connaît pas l’adresse IP du client.
+## Ce protocole touche à plusieurs concepts abordés au cours de réseau et administration :
 
-Difficulté de pistage : Impossible de relier plusieurs requêtes d’un même utilisateur.
+Proxy et anonymat : comme un proxy, OHTTP est un intermédiaire, mais il pousse l’anonymisation beaucoup plus loin.
+Chiffrement : OHTTP repose sur un chiffrement hybride (HPKE), pour que seul le bon destinataire puisse lire les messages.
+Confiance et architecture : la sécurité dépend du fait que relais et passerelle ne trichent pas ensemble, ce qui pose des questions d’architecture réseau.
+Impact réseau : les échanges étant plus complexes, cela influe sur la latence et la gestion des ressources, des sujets importants en administration système.
 
-Utilisé par des grands acteurs : Google, Apple ou Cloudflare intègrent déjà OHTTP dans certains services pour protéger la vie privée.
+## Conclusion
 
-Limites
-Coût supplémentaire : Plus de latence et de ressources nécessaires, car il y a deux intermédiaires au lieu d’un contact direct.
+Oblivious HTTP est une réponse moderne à un vrai problème : comment rester anonyme sur Internet tout en continuant à utiliser les services habituels. Même si ce n’est pas une solution universelle (notamment à cause des performances et des cas d’usage particuliers), son adoption croissante montre qu’il répond à une demande réelle. Il permet de séparer l’identité de l’utilisateur et le contenu de ses requêtes, ce qui est essentiel pour limiter le pistage aujourd’hui.
 
-Pas adapté à tous les usages : OHTTP ne gère pas bien les applications qui nécessitent de garder un état (cookies, sessions, authentification persistante).
+Sources
 
-Nécessite une infrastructure dédiée : Il faut que des relais et passerelles existent et soient fiables.
-
-Liens avec les notions de réseaux et d’administration
-OHTTP illustre plusieurs concepts vus en cours de réseaux/admin :
-
-Proxies et anonymisation : Comme les proxys classiques, OHTTP sert d’intermédiaire, mais va plus loin en séparant le transport et le contenu pour garantir l’anonymat.
-
-Chiffrement bout-en-bout : OHTTP utilise le chiffrement hybride (HPKE) pour garantir que seul le destinataire prévu peut lire le contenu.
-
-Gestion de la confiance : La sécurité repose sur le fait que relais et passerelle ne collaborent pas, ce qui pose des questions d’architecture et de gouvernance réseau.
-
-Performance réseau : L’ajout d’intermédiaires impacte la latence et la bande passante, des notions clés en administration réseau.
-
-Conclusion
-Oblivious HTTP est une réponse moderne aux enjeux de confidentialité sur Internet. Il permet de séparer identité et contenu, limitant ainsi la capacité des serveurs à tracer les utilisateurs. Son adoption croissante par les géants du web montre son potentiel, même si son usage reste limité à certains cas où la vie privée est prioritaire sur la performance ou la personnalisation.
-
-Bibliographie
-Fastly, "Enabling privacy on the Internet with Oblivious HTTP"
-
-Wikipedia, "Oblivious HTTP"
-
-Cloudflare, "Stronger than a promise: proving Oblivious HTTP privacy properties"
-
-Steger, L., "Oblivious HTTP: Assessing the State of the Art", Technical University of Munich, [2](https://en.wikipedia.org/wiki/Oblivious_HTTP)024
-
-RFC 9458, "Oblivious HTTP", IETF, 2024
-
-IETF, "Oblivious HTTP - draft"
-
-RFC 9540, "Discovery of Oblivious Services via Service Binding", IETF
+Fastly – Enabling privacy on the Internet with Oblivious HTTP
+Wikipedia – Oblivious HTTP
+Cloudflare – Stronger than a promise: proving Oblivious HTTP privacy properties
+Steger, L. – Oblivious HTTP: Assessing the State of the Art, Technical University of Munich (2024)
+IETF – RFC 9458 - Oblivious HTTP et RFC 9540 - Discovery of Oblivious Services via Service Binding
