@@ -79,7 +79,21 @@ Si le message est considéré comme spam, etc.
 Si la livraison échoue définitivement ou temporairement, le serveur du destinataire (ou un autre serveur en chemin) génère un rapport d’échec appelé bounce message.
 
 Ce message est envoyé en retour à l’expéditeur via SMTP, avec un code d’état et un message explicatif.
+## Structure d’un message de bounce
+Un bounce mail contient généralement :
 
+Un code SMTP (ex. 550, 421, etc.)
+
+Un message humain explicatif
+
+L’en-tête de l’e-mail original (From, To, Subject…)
+
+Parfois le corps du message original
+
+Exemple de bounce :
+Subject: Mail Delivery Failed
+Your message to john@exemple.org could not be delivered:
+550 5.1.1 <john@exemple.org>: Recipient address rejected: User unknown
 ## Quelques conseils 
 
 * Relisez les adresses avant d’envoyer. Une faute peut suffire à faire échouer la livraison.
