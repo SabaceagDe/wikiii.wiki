@@ -28,10 +28,6 @@ Le domaine est faux ou mal configuré,
 Le serveur refuse carrément le message.
 Dans ce cas, le message ne sera pas réessayé.
 
-## Comment ça marche techniquement ?
-
-Quand vous envoyez un mail, il passe par plusieurs serveurs (comme des relais) pour arriver au bon endroit. Si l’un d’eux détecte un souci (adresse inconnue, boîte pleine, etc.), il envoie un message de retour à l’expéditeur. Ce message d’erreur est souvent très technique, du genre :
-550 5.1.1 User unknown.
 
 C’est ce qu’on appelle un "bounce message".
 
@@ -61,15 +57,28 @@ Même sans rien faire, il peut être touché. S’il est victime d’une usurpat
 ### Pour l’ensemble du réseau :
 Les bounces créent du trafic inutile, ce qui peut ralentir les serveurs et surcharger l’infrastructure.
 
-## Est-ce qu’on peut "utiliser" le bounce ?
 
-Pas vraiment. Le bounce est une réaction du système, pas une fonction que l’utilisateur contrôle. Il sert surtout à diagnostiquer des problèmes. Par contre, les professionnels du marketing ou les administrateurs doivent surveiller ces retours pour nettoyer leurs listes d’envoi et éviter les erreurs.
+##  Comment ça marche techniquement
+1. Envoi de l’e-mail
+L’expéditeur (ou son logiciel de messagerie) envoie un e-mail via un serveur SMTP (Simple Mail Transfer Protocol).
 
-## Un lien avec le cours
+Le serveur SMTP tente ensuite de transmettre le message au serveur de messagerie du destinataire.
 
-Le bounce, c’est un bon exemple du fonctionnement du protocole SMTP (celui qui gère l’envoi des emails). Ça montre que même si un message ne passe pas, le système fait en sorte que l’expéditeur soit informé. C’est aussi un exemple concret de feedback dans les systèmes informatiques : on envoie une commande, et on a un retour sur le résultat.
+2. Tentative de livraison
+Le serveur du destinataire analyse :
 
-Les messages de bounce suivent des codes standardisés, ce qui permet aux logiciels (et aux admins) de les analyser et d’agir en conséquence.
+Si l’adresse existe
+
+Si la boîte mail est pleine
+
+Si le domaine est valide
+
+Si le message est considéré comme spam, etc.
+
+3. En cas d’échec → Bounce
+Si la livraison échoue définitivement ou temporairement, le serveur du destinataire (ou un autre serveur en chemin) génère un rapport d’échec appelé bounce message.
+
+Ce message est envoyé en retour à l’expéditeur via SMTP, avec un code d’état et un message explicatif.
 
 ## Quelques conseils 
 
