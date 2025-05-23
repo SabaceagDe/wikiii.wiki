@@ -53,10 +53,12 @@ Impact réseau : les échanges étant plus complexes, cela influe sur la latence
 
 Oblivious HTTP est une réponse moderne à un vrai problème : comment rester anonyme sur Internet tout en continuant à utiliser les services habituels. Même si ce n’est pas une solution universelle (notamment à cause des performances et des cas d’usage particuliers), son adoption croissante montre qu’il répond à une demande réelle. Il permet de séparer l’identité de l’utilisateur et le contenu de ses requêtes, ce qui est essentiel pour limiter le pistage aujourd’hui.
 
+---
+
 Sources
 
-Fastly – Enabling privacy on the Internet with Oblivious HTTP
-Wikipedia – Oblivious HTTP
-Cloudflare – Stronger than a promise: proving Oblivious HTTP privacy properties
-Steger, L. – Oblivious HTTP: Assessing the State of the Art, Technical University of Munich (2024)
-IETF – RFC 9458 - Oblivious HTTP et RFC 9540 - Discovery of Oblivious Services via Service Binding
+* Fastly. (2023, 15 mars). Enabling privacy on the Internet with Oblivious HTTP | Fastly. https://www.fastly.com/blog/enabling-privacy-on-the-internet-with-oblivious-http 
+* Stronger than a promise : proving Oblivious HTTP privacy properties. (2024, 9 octobre). The Cloudflare Blog. https://blog.cloudflare.com/stronger-than-a-promise-proving-oblivious-http-privacy-properties/ 
+* Thomson, M., & Wood, C. A. (2024, 1 janvier). 
+* RFC 9458 : Oblivious HTTP. https://www.ietf.org/rfc/rfc9458.html Wikipedia contributors. (2025, 17 mai). Oblivious HTTP. Wikipedia. https://en.wikipedia.org/wiki/Oblivious_HTTP
+* Steger, L. – Oblivious HTTP: Assessing the State of the Art, Technical University of Munich (2024)
