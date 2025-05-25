@@ -57,8 +57,7 @@ Oblivious HTTP est une réponse moderne à un vrai problème : comment rester an
 
 Sources
 
-* Fastly. (2023, 15 mars). Enabling privacy on the Internet with Oblivious HTTP | Fastly. https://www.fastly.com/blog/enabling-privacy-on-the-internet-with-oblivious-http 
-* Stronger than a promise : proving Oblivious HTTP privacy properties. (2024, 9 octobre). The Cloudflare Blog. https://blog.cloudflare.com/stronger-than-a-promise-proving-oblivious-http-privacy-properties/ 
-* Thomson, M., & Wood, C. A. (2024, 1 janvier). 
-* RFC 9458 : Oblivious HTTP. https://www.ietf.org/rfc/rfc9458.html Wikipedia contributors. (2025, 17 mai). Oblivious HTTP. Wikipedia. https://en.wikipedia.org/wiki/Oblivious_HTTP
-* Steger, L. – Oblivious HTTP: Assessing the State of the Art, Technical University of Munich (2024)
+* Fastly. (2023, 15 mars). Enabling privacy on the Internet with Oblivious HTTP | Fastly. https://www.fastly.com/blog/enabling-privacy-on-the-internet-with-oblivious-http consulté le 25/05/2025
+* Stronger than a promise : proving Oblivious HTTP privacy properties. (2024, 9 octobre). The Cloudflare Blog. https://blog.cloudflare.com/stronger-than-a-promise-proving-oblivious-http-privacy-properties/ consulté le 25/05/2025
+* Thomson, M., & Wood, C. A. (2024, 1 janvier).RFC 9458 : Oblivious HTTP. https://www.ietf.org/rfc/rfc9458.html Wikipedia contributors. (2025, 17 mai). Oblivious HTTP. Wikipedia. https://en.wikipedia.org/wiki/Oblivious_HTTP consulté le 25/05/2025
+* Steger, L.(2024)  – Oblivious HTTP: Assessing the State of the Art, Technical University of Munich https://net.cit.tum.de/publications/theses/steger2024_ohttp.pdf consulté le 25/05/2025
