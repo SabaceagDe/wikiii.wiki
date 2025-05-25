@@ -105,6 +105,7 @@ EDNS et EDE sont essentiels pour faire évoluer le DNS en fonction des besoins a
 Ils sont indispensables pour tout administrateur réseau souhaitant déployer DNSSEC, DoH, DoT…, diagnostiquer précisément les problèmes de résolution, ou encore appliquer des politiques réseau transparentes.
 
 ---
+Reformulés et restructuré à l'aide de Chatgpt
 
 Sources
 
