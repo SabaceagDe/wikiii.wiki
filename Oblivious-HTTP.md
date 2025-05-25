@@ -54,6 +54,7 @@ Impact réseau : les échanges étant plus complexes, cela influe sur la latence
 Oblivious HTTP est une réponse moderne à un vrai problème : comment rester anonyme sur Internet tout en continuant à utiliser les services habituels. Même si ce n’est pas une solution universelle (notamment à cause des performances et des cas d’usage particuliers), son adoption croissante montre qu’il répond à une demande réelle. Il permet de séparer l’identité de l’utilisateur et le contenu de ses requêtes, ce qui est essentiel pour limiter le pistage aujourd’hui.
 
 ---
+Reformulés et restructuré à l'aide de Chatgpt
 
 Sources
 
