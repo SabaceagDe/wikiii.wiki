@@ -75,6 +75,35 @@ Contient un code numérique + un message explicatif facultatif.
 
 23 : Network Error – Erreur réseau empêchant la résolution.
 
+## Difference entre DNS et EDNS avec illustrations
+* Capture DNS avec EDNS (EDNS0 et ECS)
+
+-Un paquet DNS utilisant EDNS inclut des informations supplémentaires :
+
+-Une section "Additional records" contenant un enregistrement de type OPT.
+
+-Dans cet enregistrement OPT, on peut trouver des options EDNS spécifiques, comme :
+
+  1. EDNS Client Subnet (ECS) : permet au serveur DNS de connaître une partie de l'adresse IP du client pour fournir des réponses géolocalisées.
+
+  2. EDNS Cookie : utilisé pour améliorer la sécurité des transactions DNS
+
+![image](https://github.com/user-attachments/assets/c4f737b7-e19c-43f8-a223-1f9e1c867b2d)
+
+![image](https://github.com/user-attachments/assets/e81907d9-6535-43ca-a93a-fa205827b16f)
+
+source https://packetpushers.net/blog/embedding-client-ip-in-dns-requests-edns-client-subnet-ecs/ query1
+
+* Capture DNS classique (sans EDNS)
+-Un paquet DNS standard comprend généralement :
+
+-Un en-tête avec des champs tels que l'ID de transaction, les flags, le nombre de questions, de réponses, etc.
+
+-Une section "Questions" contenant le nom de domaine demandé, le type de requête (par exemple, A pour IPv4) et la classe (IN pour Internet).
+![image](https://github.com/user-attachments/assets/40d43003-a481-4474-8d3e-21a0dd74dd8a)
+
+source https://packetpushers.net/blog/embedding-client-ip-in-dns-requests-edns-client-subnet-ecs/ query3
+
 ### Avantages :
 
 Meilleure compréhension des erreurs côté admin.
@@ -109,9 +138,8 @@ Reformulés et restructuré à l'aide de Chatgpt
 
 Sources
 
-* Damas, J., Graff, M., & Vixie, P. (2013). Extension Mechanisms for DNS (EDNS(0)). https://doi.org/10.17487/rfc6891 
-* Extended DNS Errors : Unlocking the Full Potential of DNS Troubleshooting. (2023, 28 septembre). RIPE Labs. https://labs.ripe.net/author/yevheniya-nosyk/extended-dns-errors-unlocking-the-full-potential-of-dns-troubleshooting/ 
-* Kumari, W., Hunt, E., Arends, R., Hardaker, W., & Lawrence, D. C. (2020, 1 octobre). RFC 8914 : Extended DNS errors. https://www.rfc-editor.org/rfc/rfc8914.html 
-* Wikipedia contributors. (2024, 29 novembre). Extension Mechanisms for DNS. Wikipedia. https://en.wikipedia.org/wiki/Extension_Mechanisms_for_DNS
-
-* Myra Security – DNS: définition, fonction, risques
+* Yevheniya Nosyk (2023, 28 septembre) Extended DNS Errors : Unlocking the Full Potential of DNS Troubleshooting. RIPE Labs. https://labs.ripe.net/author/yevheniya-nosyk/extended-dns-errors-unlocking-the-full-potential-of-dns-troubleshooting/ consulté 25/05/2025
+* Kumari, W., Hunt, E., Arends, R., Hardaker, W., & Lawrence, D. C. (2020, 1 octobre). RFC 8914 : Extended DNS errors. https://www.rfc-editor.org/rfc/rfc8914.html consulté 25/05/2025
+* Ethan Banks (10/12/2019) https://packetpushers.net/blog/embedding-client-ip-in-dns-requests-edns-client-subnet-ecs/ consulté 25/05/2025
+* J.F.	Kurose	and K.W.(2005-2016) Ross Supplement to Computer Networking: A Top-Down	Approach https://computerscience.unicam.it/marcantoni/reti/laboratorio_wireshark/Wireshark_DNS_SOLUTION_V7.0.pdf? consulté 25/05/2025
+* Geeksforgeeks (21/04/2025) https://www.geeksforgeeks.org/dns-in-wireshark/ consulté 25/05/2025
