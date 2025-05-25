@@ -57,14 +57,15 @@ Même sans rien faire, il peut être touché. S’il est victime d’une usurpat
 ### Pour l’ensemble du réseau :
 Les bounces créent du trafic inutile, ce qui peut ralentir les serveurs et surcharger l’infrastructure.
 
-
+![image](https://github.com/user-attachments/assets/057cdc4a-8c05-4eb3-9478-927ad87edb13)
+source https://help.zoho.com/portal/en/kb/campaigns/deliverability-guide/reputation-management/articles/what-are-bounces#How_are_bounces_generated 
 ##  Comment ça marche techniquement
 1. Envoi de l’e-mail
 L’expéditeur (ou son logiciel de messagerie) envoie un e-mail via un serveur SMTP (Simple Mail Transfer Protocol).
 
 Le serveur SMTP tente ensuite de transmettre le message au serveur de messagerie du destinataire.
 ![image](https://github.com/user-attachments/assets/ff5632f1-d2e9-43a1-9f30-a2529fba85ba)
-source https://mailtrap.io/blog/what-is-email-bounce/
+source https://mailtrap.io/blog/what-is-email-bounce/ par Sai PrashanthR
 
 2. Tentative de livraison
 Le serveur du destinataire analyse :
