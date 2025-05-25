@@ -64,6 +64,7 @@ L’expéditeur (ou son logiciel de messagerie) envoie un e-mail via un serveur 
 
 Le serveur SMTP tente ensuite de transmettre le message au serveur de messagerie du destinataire.
 ![image](https://github.com/user-attachments/assets/ff5632f1-d2e9-43a1-9f30-a2529fba85ba)
+source https://mailtrap.io/blog/what-is-email-bounce/
 
 2. Tentative de livraison
 Le serveur du destinataire analyse :
