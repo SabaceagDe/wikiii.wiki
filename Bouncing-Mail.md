@@ -63,6 +63,7 @@ Les bounces créent du trafic inutile, ce qui peut ralentir les serveurs et surc
 L’expéditeur (ou son logiciel de messagerie) envoie un e-mail via un serveur SMTP (Simple Mail Transfer Protocol).
 
 Le serveur SMTP tente ensuite de transmettre le message au serveur de messagerie du destinataire.
+![image](https://github.com/user-attachments/assets/ff5632f1-d2e9-43a1-9f30-a2529fba85ba)
 
 2. Tentative de livraison
 Le serveur du destinataire analyse :
@@ -94,23 +95,37 @@ Exemple de bounce :
 Subject: Mail Delivery Failed
 Your message to john@exemple.org could not be delivered:
 550 5.1.1 <john@exemple.org>: Recipient address rejected: User unknown
-## Quelques conseils 
 
-* Relisez les adresses avant d’envoyer. Une faute peut suffire à faire échouer la livraison.
-* Surveillez les messages d’erreur. Ne les supprimez pas sans les lire !
-* Évitez d’envoyer à des listes non vérifiées.
-* Protégez votre domaine avec des outils comme SPF, DKIM et DMARC. Ça limite les risques que votre adresse soit utilisée pour du spam.
+## Utilisation des bouncing mails pour des attaques DDoS
+
+Les attaques DDoS par email exploitent le phénomène de "backscatter", où des serveurs de messagerie mal configurés renvoient des messages d'erreur à des adresses falsifiées. Les attaquants envoient massivement des emails avec des adresses d'expéditeur usurpées vers des destinataires inexistants. Les serveurs de messagerie, ne pouvant livrer ces messages, renvoient des notifications d'échec à l'adresse usurpée, inondant ainsi la boîte de réception de la victime et saturant ses ressources. Ce type d'attaque est documenté par Malwarebytes Labs, qui souligne que ces retours automatiques peuvent être perçus comme du spam non sollicité par les destinataires .
+
+## Exploitation pour le scamming et le phishing
+
+Les cybercriminels utilisent le "double-bounce" pour contourner les filtres anti-phishing. Ils envoient des emails avec des adresses d'expéditeur falsifiées vers des adresses invalides. Les serveurs de messagerie renvoient alors des notifications d'échec à l'adresse usurpée, qui peut appartenir à une victime ciblée. Ces messages de retour peuvent contenir des liens ou des pièces jointes malveillants, incitant la victime à interagir avec eux. CyberProof décrit cette technique comme une méthode pour contourner les défenses anti-phishing en exploitant le mécanisme de retour des emails .
+
+##  Vol d'informations via les bouncing mails
+
+Les attaques par "list bombing" consistent à inscrire l'adresse email d'une victime à de nombreux services en ligne, générant ainsi une avalanche d'emails de confirmation ou de bienvenue. Cela peut masquer des communications importantes, telles que des alertes de sécurité ou des tentatives de récupération de mot de passe, permettant aux attaquants de compromettre des comptes sans être détectés. Un exemple de cette technique est décrit sur Reddit, où un utilisateur rapporte que son serveur a été submergé d'emails pendant qu'un attaquant tentait de modifier des informations de paiement 
+
+## Recommandations pour se protéger
+
+-Configurer correctement les serveurs de messagerie : Assurez-vous que vos serveurs rejettent les emails non délivrables pendant la session SMTP, plutôt que de les accepter puis de générer des messages de retour.
+-Mettre en place des protocoles d'authentification : Utilisez SPF, DKIM et DMARC pour vérifier l'authenticité des expéditeurs et réduire les risques de spoofing.
+-Surveiller les activités suspectes : Soyez attentif aux volumes inhabituels de messages de retour ou de notifications d'échec, qui peuvent indiquer une attaque en cours.
+-Éduquer les utilisateurs : Sensibilisez vos collaborateurs aux risques liés aux emails de retour inattendus et aux techniques de phishing.
 
 ## Conclusion
 
-Les emails rebondis font partie intégrante du fonctionnement des systèmes de messagerie. Même si ce n’est pas toujours évident à comprendre, c’est important de savoir les reconnaître et les interpréter. Que vous soyez simple utilisateur ou administrateur, comprendre le bounce, c’est éviter les mauvaises surprises et garder des échanges par mail plus fiables.
+Les emails qui rebondissent ne sont pas qu’un simple désagrément technique : ils peuvent impacter la délivrabilité, nuire à la réputation d’un expéditeur et même être détournés à des fins malveillantes comme les attaques DDoS, le phishing ou le vol d’informations. Comprendre leur fonctionnement, identifier les causes des soft et hard bounces, et mettre en place des protections adaptées est essentiel, aussi bien pour les utilisateurs que pour les administrateurs système. En maîtrisant ces mécanismes, on renforce non seulement la fiabilité de ses communications, mais aussi la sécurité de l’ensemble de l’écosystème numérique.
 
 ---
 Sources
 
-* Klensin, J. (2008). Simple mail transfer protocol. https://doi.org/10.17487/rfc5321 
-* Lorraine. (2025, 14 mai). Soft Bounce : Comprendre, éviter et réduire ces rebonds en emailing. Mo&Jo. https://www.mo-jo.fr/blog/soft-bounce-comprendre-eviter-et-reduire-emailing#:~:text=Les%20soft%20bounces%20impactent%20directement,l'efficacit%C3%A9%20de%20vos%20envois. 
-* RFC 5321 : Simple Mail Transfer Protocol. (s. d.). IETF Datatracker. https://datatracker.ietf.org/doc/html/rfc5321 
-* Soft bounce et hard bounce : qu’est-ce que c’est ? comment les réduire ?  (s. d.). https://net-helium.fr/blog/soft-bounce-et-hard-bounce-qu-est-ce-que-c-est-comment-les-reduire/90#:~:text=%E2%9C%93%20Je%20connais%20maintenant%20la,n'est%20pas%20valide). 
-* Stephane. (2008, 18 septembre). Configuration des serveurs de messagerie et filtrage des destinataires. Altospam. https://www.altospam.com/actualites/configuration-des-serveurs-de-messagerie-et-filtrage-des-destinataires/
-
+* Lorraine. (2025,4 fevrier). Soft Bounce : Comprendre, éviter et réduire ces rebonds en emailing. Mo&Jo. https://www.mo-jo.fr/blog/soft-bounce-comprendre-eviter-et-reduire-emailing#:~:text=Les%20soft%20bounces%20impactent%20directement,l'efficacit%C3%A9%20de%20vos%20envois. consulté 25/05/2025
+* Net Helium (08/10/2020) Soft bounce et hard bounce : qu’est-ce que c’est ? comment les réduire ?  (s. d.). https://net-helium.fr/blog/soft-bounce-et-hard-bounce-qu-est-ce-que-c-est-comment-les-reduire/90#:~:text=%E2%9C%93%20Je%20connais%20maintenant%20la,n'est%20pas%20valide). 
+* Stephane. (2008, 18 septembre). Configuration des serveurs de messagerie et filtrage des destinataires. Altospam. https://www.altospam.com/actualites/configuration-des-serveurs-de-messagerie-et-filtrage-des-destinataires/, consulté 25/05/2025
+* Liora Itkin (01/09/2022) Double-bounced attacks with email spoofing – 2022 trends https://www.cyberproof.com/blog/double-bounced-attacks-with-email-spoofing-2022-trends/ consulté 25/05/2025
+* Meddane (12/07/2021) Cisco ESA Bounce Verification to avoid the Denial of Service DOS of your email infrastructure. https://community.cisco.com/t5/security-blogs/cisco-esa-bounce-verification-to-avoid-the-denial-of-service-dos/ba-p/4431574 consulté 25/05/2025
+* Denys Kontorskyy (05/01/2024) Email Bounce: Everything there’s to know about it https://mailtrap.io/blog/what-is-email-bounce/ consulté 25/05/2025
+* Doug Barney (23/11/2022) 3 Big Problems with Email Attachments—File Interception, Data Leakage and Compliance https://www.progress.com/blogs/3-problems-email-attachments-file-interception-data-leakage-compliance
