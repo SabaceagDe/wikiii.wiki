@@ -122,6 +122,8 @@ Les attaques par "list bombing" consistent à inscrire l'adresse email d'une vic
 Les emails qui rebondissent ne sont pas qu’un simple désagrément technique : ils peuvent impacter la délivrabilité, nuire à la réputation d’un expéditeur et même être détournés à des fins malveillantes comme les attaques DDoS, le phishing ou le vol d’informations. Comprendre leur fonctionnement, identifier les causes des soft et hard bounces, et mettre en place des protections adaptées est essentiel, aussi bien pour les utilisateurs que pour les administrateurs système. En maîtrisant ces mécanismes, on renforce non seulement la fiabilité de ses communications, mais aussi la sécurité de l’ensemble de l’écosystème numérique.
 
 ---
+Créé à l'aide de Chatgpt pour la reformulation et trouver des liens plus précis.
+
 Sources
 
 * Lorraine. (2025,4 fevrier). Soft Bounce : Comprendre, éviter et réduire ces rebonds en emailing. Mo&Jo. https://www.mo-jo.fr/blog/soft-bounce-comprendre-eviter-et-reduire-emailing#:~:text=Les%20soft%20bounces%20impactent%20directement,l'efficacit%C3%A9%20de%20vos%20envois. consulté 25/05/2025
